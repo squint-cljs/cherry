@@ -660,6 +660,8 @@ IReset (-reset! [this v]
     (is (true? (jsv! "(deftype T [] ICounted (-count [_] 42)) (satisfies? ICounted (T.))"))))
   (testing "satisfies? returns false for non-implemented ClojureScript protocol"
     (is (false? (jsv! "(deftype T []) (satisfies? ICounted (T.))"))))
+  (testing "satisfies? returns true for a `reify` of IFoo"
+    (is (true? (jsv! "(defprotocol IFoo (-foo [_])) (satisfies? IFoo (reify IFoo (-foo [_] 1)))"))))
   (testing "satisfies? handles nil without throwing TypeError"
     (is (false? (jsv! "(defprotocol IFoo (-foo [_])) (satisfies? IFoo nil)"))))
   (testing "satisfies? generates protocol_mask fast-path for core protocols"
