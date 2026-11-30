@@ -190,6 +190,8 @@
         (await (check-counter page "plain (#html)" "#plain"))
         (await (check-counter page "preact (#jsx)" "#preact"))
         (await (check-counter page "replicant (hiccup)" "#replicant"))
+        (check "no dependency re-optimization reload" false
+               (str/includes? @vlog "optimized dependencies changed"))
         (await (check-macro-reload page macro-file consumer-file orig-consumer))
         (await (check-after-load page ui-file orig-ui))
         (await (check-multimethod-hmr page shared-file orig-shared))
