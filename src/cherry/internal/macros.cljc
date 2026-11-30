@@ -566,9 +566,7 @@
   ;; (cljs.analyzer/confirm-bindings &env names)
   `(with-redefs ~bindings ~@body))
 
-(defn core-satisfies?
-  "Returns true if x satisfies protocol"
-  [_ _ protocol x]
+(defn- protocol-check [protocol x native?]
   (let [xsym (if (symbol? x) x (gensym "x__"))
         pname (name protocol)
         protocol-props [(str pname "$") (str "cljs$core$" pname "$")]
@@ -582,7 +580,19 @@
                    (and ~xsym
                         (or ~@(map (fn [prop] `(aget ~xsym ~prop))
                                    protocol-props)))
-                   (when (cljs.core/exists? ~protocol)
-                     (let [type# (cljs.core/goog_typeOf ~xsym)]
-                       (or (aget ~protocol type#) (aget ~protocol "_"))))))]
+                   ~(when native?
+                      `(when (cljs.core/exists? ~protocol)
+                         (let [type# (cljs.core/goog_typeOf ~xsym)]
+                           (or (aget ~protocol type#) (aget ~protocol "_")))))))]
     (if (symbol? x) body `(let [~xsym ~x] ~body))))
+
+(defn core-satisfies?
+  "Returns true if x satisfies protocol"
+  [_ _ protocol x]
+  (protocol-check protocol x true))
+
+(defn core-implements?
+  "Returns true if the type of x implements protocol.
+  Returns false if protocol is only extended to a native type or to default."
+  [_ _ protocol x]
+  (protocol-check protocol x false))
