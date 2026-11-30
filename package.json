@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "chokidar": "^4.0.3",
-    "squint-cljs": "0.14.206"
+    "squint-cljs": "0.16.214"
   },
   "devDependencies": {
     "@babel/core": "^7.19.0",
