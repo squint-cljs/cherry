@@ -651,6 +651,25 @@ IReset (-reset! [this v]
     (is (thrown-with-msg? js/Error #"custom message"
                           (jsv! "(assert false \"custom message\")")))))
 
+(deftest implements?-test
+  (testing "`deftype` and `reify` implement IFoo"
+    (is (true? (jsv! "(defprotocol IFoo (-foo [_])) (deftype Bar [] IFoo (-foo [_] 1)) (implements? IFoo (Bar.))")))
+    (is (true? (jsv! "(defprotocol IFoo (-foo [_])) (implements? IFoo (reify IFoo (-foo [_] 1)))"))))
+  (testing "a map implements ICounted"
+    (is (true? (jsv! "(implements? ICounted {:a 1})"))))
+  (testing "`{}` and `nil` do not implement IFoo"
+    (is (false? (jsv! "(defprotocol IFoo (-foo [_])) (implements? IFoo {})")))
+    (is (false? (jsv! "(defprotocol IFoo (-foo [_])) (implements? IFoo nil)"))))
+  (testing "`extend-type string` satisfies IFoo but does not implement it"
+    (is (= [true false]
+           (jsv! "(defprotocol IFoo (-foo [_]))
+                  (extend-type string IFoo (-foo [_] 1))
+                  [(satisfies? IFoo \"x\") (implements? IFoo \"x\")]"))))
+  (testing "`extend-type default` does not implement IFoo"
+    (is (false? (jsv! "(defprotocol IFoo (-foo [_]))
+                       (extend-type default IFoo (-foo [_] 1))
+                       (implements? IFoo {})")))))
+
 (deftest satisfies?-test
   (testing "satisfies? returns true for implemented custom protocol"
     (is (true? (jsv! "(defprotocol IFoo (-foo [_])) (deftype Bar [] IFoo (-foo [_] 42)) (satisfies? IFoo (Bar.))"))))

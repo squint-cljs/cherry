@@ -136,6 +136,7 @@
                              'or squint-macros/core-or
                              'assert squint-macros/core-assert
                              'satisfies? macros/core-satisfies?
+                             'implements? macros/core-implements?
                              }
                             cc/common-macros))
 
