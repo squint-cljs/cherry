@@ -245,7 +245,8 @@
                    head-str (str head)
                    macro (when (and (symbol? head)
                                     (not (cc/core-macro-shadowed? head* env))
-                                    (not (:squint.compiler/skip-macro mexpr)))
+                                    (not (:squint.compiler/skip-macro mexpr))
+                                    (not (contains? (:var->ident env) head*)))
                            (or (built-in-macros (strip-core-symbol head))
                                (cc/lookup-macro head env built-in-macro-nss)))]
                (if macro
