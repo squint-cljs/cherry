@@ -3,7 +3,6 @@
 ## Unreleased
 
 - Depend on squint by Maven version and bump it to 0.16.214
-- Let a local shadow a core macro in call position, e.g. `(let [str inc] (str 1))`
 
 ## 0.6.38 (2026-08-10)
 
