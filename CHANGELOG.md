@@ -2,8 +2,10 @@
 
 ## Unreleased
 
-- Depend on squint by Maven version and bump it to 0.16.214
+- Depend on squint by Maven version and bump it to 0.16.215
 - Let a local shadow a core macro in call position, e.g. `(let [str inc] (str 1))`
+- Fix [squint#1094](https://github.com/squint-cljs/squint/issues/1094): `new` with a call as its class, e.g. `(new (klass) 0)`
+- Fix [squint#1092](https://github.com/squint-cljs/squint/issues/1092): a `defclass` that implements a protocol compiling to invalid JavaScript
 
 ## 0.6.38 (2026-08-10)
 

@@ -227,7 +227,10 @@
          (jsv! '(re-seq #"foo" "foo foo")))))
 
 (deftest new-test
-  (is (= "hello" (jsv! '(str (js/String. "hello"))))))
+  (is (= "hello" (jsv! '(str (js/String. "hello")))))
+  (testing "`(new (klass) 3)` constructs the result of `(klass)`"
+    (is (= 3 (jsv! '(let [klass (fn [] js/Array)]
+                      (.-length (new (klass) 3))))))))
 
 (deftest delete-as-var-test
   ;; delete is not a special form; babashka.fs defines a delete fn
@@ -515,7 +518,11 @@
                                    [(.-value (.next it)) (.-value (.next it)) (.-value (.next it))])")))))
 
 (deftest defclass-test
-  (is (= "[\"<<<<1-3-3>>>>\" \"1-3-3\"]" (str (jsv! (str (fs/readFileSync "test-resources/defclass_test.cljs")))))))
+  (is (= "[\"<<<<1-3-3>>>>\" \"1-3-3\"]" (str (jsv! (str (fs/readFileSync "test-resources/defclass_test.cljs"))))))
+  (testing "a `defclass` implements a protocol"
+    (is (= 1 (jsv! "(defprotocol P (-p [_]))
+                    (defclass C (constructor [_]) P (-p [_] 1))
+                    (-p (C.))")))))
 
 (deftest override-core-var-test
   (is (= 1 (jsv! "(def count 1) (set! count (inc count)) (defn frequencies [x] (dec x)) (frequencies count)"))))
