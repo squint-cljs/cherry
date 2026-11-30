@@ -1,6 +1,6 @@
 [Cherry](https://github.com/squint-cljs/cherry): Experimental ClojureScript to ES6 module compiler
 
-## Unreleased
+## 0.6.39 (2026-11-30)
 
 - Depend on squint by Maven version and bump it to 0.16.215
 - Let a local shadow a core macro in call position, e.g. `(let [str inc] (str 1))`
