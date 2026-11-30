@@ -15,6 +15,8 @@ export default defineConfig(() => {
         'preact/hooks',
         'preact/jsx-runtime',
         'preact/jsx-dev-runtime',
+        // #html output in src/plain.cljs
+        'squint-cljs/src/squint/html.js',
       ],
     },
     // The cherry vite plugin: compiles cljs -> js (dev watch + build), resolves
