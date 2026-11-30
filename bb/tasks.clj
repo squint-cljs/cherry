@@ -115,11 +115,42 @@
   (shell "npx shadow-cljs --config-merge .work/config-merge.edn release cherry")
   (patch-protocol-sentinel))
 
-(defn publish []
+(defn- bump-release!
+  "Increments the patch version in package.json.
+  Replaces the ## Unreleased heading in CHANGELOG.md with the new version and today's date.
+  Commits, tags v<version> and pushes the tag.
+  Throws if CHANGELOG.md has no ## Unreleased heading."
+  []
+  (let [pkg (slurp "package.json")
+        old (second (re-find #"\"version\":\s*\"([^\"]+)\"" pkg))
+        [major minor patch] (str/split old #"\.")
+        new (str major "." minor "." (inc (parse-long patch)))
+        changelog (slurp "CHANGELOG.md")]
+    (when-not (str/includes? changelog "## Unreleased")
+      (throw (ex-info "CHANGELOG.md has no ## Unreleased heading" {})))
+    (spit "package.json" (str/replace-first pkg
+                                            (str "\"version\": \"" old "\"")
+                                            (str "\"version\": \"" new "\"")))
+    (spit "CHANGELOG.md" (str/replace-first changelog "## Unreleased"
+                                            (str "## " new " (" (java.time.LocalDate/now) ")")))
+    (shell "git add package.json CHANGELOG.md")
+    (shell "git commit -m" (str "v" new))
+    (shell "git tag" (str "v" new))
+    (shell "git push --tags")))
+
+(defn publish
+  "Publishes to npm, then pushes."
+  {:org.babashka/cli {:spec {:bump {:coerce :boolean
+                                    :desc "Bump the patch version and release the Unreleased changelog section first"}}
+                      :restrict true}}
+  [{:keys [bump]}]
+  (when bump
+    (bump-release!))
   (build-cherry-npm-package)
   (run! fs/delete (fs/glob "lib" "*.map"))
   (shell "npx esbuild index.js --bundle --minify --format=iife --global-name=CherryCljs --outfile=lib/cherry.umd.js --ignore-annotations")
-  (shell "npm publish"))
+  (shell "npm publish")
+  (shell "git push"))
 
 (defn watch-cherry []
   (fs/delete-tree ".shadow-cljs/builds/clava/dev/ana/cherry")
