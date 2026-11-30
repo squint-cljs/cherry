@@ -1,5 +1,9 @@
 [Cherry](https://github.com/squint-cljs/cherry): Experimental ClojureScript to ES6 module compiler
 
+## Unreleased
+
+- Depend on squint by Maven version and bump it to 0.16.214
+
 ## 0.6.38 (2026-08-10)
 
 - Fix [squint#985](https://github.com/squint-cljs/squint/issues/985): munge JS reserved words on the JVM compiler path; bump squint
