@@ -193,7 +193,7 @@
                                               (->
                                                env
                                                (update
-                                                :var->ident
+                                                :locals
                                                 (fn [vi]
                                                   (merge
                                                    vi
@@ -247,7 +247,7 @@
                    macro (when (and (symbol? head)
                                     (not (cc/core-macro-shadowed? head* env))
                                     (not (:squint.compiler/skip-macro mexpr))
-                                    (not (contains? (:var->ident env) head*)))
+                                    (not (contains? (:locals env) head*)))
                            (or (built-in-macros (strip-core-symbol head))
                                (cc/lookup-macro head env built-in-macro-nss)))]
                (if macro

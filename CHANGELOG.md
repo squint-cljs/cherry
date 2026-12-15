@@ -1,5 +1,9 @@
 [Cherry](https://github.com/squint-cljs/cherry): Experimental ClojureScript to ES6 module compiler
 
+## Unreleased
+
+- Bump squint to 0.16.219
+
 ## 0.6.39 (2026-11-30)
 
 - Depend on squint by Maven version and bump it to 0.16.215
